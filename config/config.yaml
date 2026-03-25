@@ -1,0 +1,16 @@
+env: "dev"
+
+server:
+  port: 8080
+
+db:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgres"
+  name: "booking"
+  ssl_mode: "disable"
+
+jwt:
+  secret: "dev-secret"
+  ttl: "24h"

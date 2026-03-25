@@ -1,0 +1,52 @@
+// файл можно вставить в dbdiagram.io и посмотреть в красивом формате,
+// сделал это на этапе дизайна базы данных после создания ERD
+// в самом .sql файле чуть доработал (добавил индексы, ограничения)
+
+Table users {
+  user_id uuid [primary key]
+  email text [not null]
+  password   text [not null]
+  role varchar(5) [not null]
+  created_at timestamp [not null, default: `now()`]
+
+}
+
+Table rooms {
+  room_id uuid [primary key]
+  name text [not null]
+  description text [not null]
+  capacity integer
+  created_at timestamp [not null, default: `now()`]
+
+  indexes {
+    name
+  }
+}
+
+Table schedules {
+  schedule_id uuid [primary key]
+  room_id uuid [ref: - rooms.room_id]
+  days_of_week integer[]
+  start_time time [not null]
+  end_time time [not null]
+
+  indexes {
+
+  }
+}
+
+Table slots {
+  slot_id uuid [primary key]
+  room_id uuid [ref: > rooms.room_id]
+  start timestamp [not null]
+  end timestamp [not null]
+}
+
+Table bookings {
+  booking_id uuid [primary key]
+  slot_id uuid [ref: - slots.slot_id]
+  user_id uuid [ref: > users.user_id]
+  status varchar(6) [not null]
+  conference_link text [not null]
+  created_at timestamp [not null]
+}
