@@ -462,6 +462,12 @@ linters:
       - text: 'comment on exported \S+ \S+ should be of the form ".+"'
         source: '// ?(nolint|TODO)'
         linters: [ revive, staticcheck ]
+      # G115: целочисленные конверсии, где диапазон значений заведомо безопасен
+      - text: 'G115'
+        linters: [ gosec ]
+      # deferred tx.Rollback — ошибка намеренно игнорируется
+      - source: 'defer.*\.Rollback\('
+        linters: [ errcheck ]
       - path: '_test\.go'
         linters:
           - bodyclose

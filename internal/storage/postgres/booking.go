@@ -27,7 +27,7 @@ func (r *BookingRepo) CreateWithLock(ctx context.Context, booking *model.Booking
 	if err != nil {
 		return fmt.Errorf("begin tx: %w", err)
 	}
-	defer tx.Rollback(ctx) //nolint:errcheck // tx.Rollback error is intentionally ignored in deferred cleanup
+	defer tx.Rollback(ctx)
 
 	var existingID uuid.UUID
 	err = tx.QueryRow(ctx,

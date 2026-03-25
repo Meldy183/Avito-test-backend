@@ -22,8 +22,6 @@ import (
 	"github.com/avito-internships/test-backend-1-Meldy183/internal/storage"
 )
 
-// ── in-memory репозитории ────────────────────────────────────────────────────
-
 type memUserRepo struct {
 	mu      sync.RWMutex
 	byID    map[uuid.UUID]*model.User
@@ -59,8 +57,6 @@ func (r *memUserRepo) GetByEmail(_ context.Context, email string) (*model.User, 
 	cp := *u
 	return &cp, nil
 }
-
-// ---
 
 type memRoomRepo struct {
 	mu    sync.RWMutex
@@ -100,8 +96,6 @@ func (r *memRoomRepo) GetByID(_ context.Context, id uuid.UUID) (*model.Room, err
 	return &cp, nil
 }
 
-// ---
-
 type memScheduleRepo struct {
 	mu       sync.RWMutex
 	byRoomID map[uuid.UUID]*model.Schedule
@@ -132,8 +126,6 @@ func (r *memScheduleRepo) GetByRoomID(_ context.Context, roomID uuid.UUID) (*mod
 	cp := *s
 	return &cp, nil
 }
-
-// ---
 
 type memSlotRepo struct {
 	mu    sync.RWMutex
@@ -183,8 +175,6 @@ func (r *memSlotRepo) GetByID(_ context.Context, id uuid.UUID) (*model.Slot, err
 	cp := *s
 	return &cp, nil
 }
-
-// ---
 
 type memBookingRepo struct {
 	mu       sync.RWMutex
@@ -277,8 +267,6 @@ func (r *memBookingRepo) Cancel(_ context.Context, bookingID uuid.UUID) error {
 	return nil
 }
 
-// ── сборка приложения ────────────────────────────────────────────────────────
-
 const testJWTSecret = "integration-test-secret"
 
 func buildApp() http.Handler {
@@ -303,8 +291,6 @@ func buildApp() http.Handler {
 		handler.NewBookingHandler(bookingSvc),
 	)
 }
-
-// ── HTTP-хелперы ─────────────────────────────────────────────────────────────
 
 func do(t *testing.T, app http.Handler, method, path string, body any, token string) *httptest.ResponseRecorder {
 	t.Helper()
@@ -358,8 +344,6 @@ func decodeBody(t *testing.T, w *httptest.ResponseRecorder) map[string]any {
 	}
 	return m
 }
-
-// ── E2E тесты ────────────────────────────────────────────────────────────────
 
 // TestE2E_CreateRoom_Schedule_Booking проверяет полный сценарий:
 // создание переговорки → расписания → получение слотов → создание брони.

@@ -38,8 +38,6 @@ func bearer(token string) string {
 	return "Bearer " + token
 }
 
-// --- mock services for handler tests ---
-
 type mockRoomSvc struct {
 	rooms []model.Room
 	err   error
@@ -55,8 +53,6 @@ func (m *mockRoomSvc) Create(_ context.Context, name string, desc *string, capac
 func (m *mockRoomSvc) List(_ context.Context) ([]model.Room, error) {
 	return m.rooms, m.err
 }
-
-// --- tests ---
 
 func TestInfo(t *testing.T) {
 	r := httptest.NewRequest(http.MethodGet, "/_info", nil)

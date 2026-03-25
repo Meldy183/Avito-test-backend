@@ -12,8 +12,6 @@ import (
 	"github.com/avito-internships/test-backend-1-Meldy183/internal/storage"
 )
 
-// --- mocks ---
-
 type mockSlotRepo struct {
 	slot *model.Slot
 	err  error
@@ -57,8 +55,6 @@ func (m *mockBookingRepo) Cancel(_ context.Context, _ uuid.UUID) error {
 	m.cancelled = true
 	return nil
 }
-
-// --- tests ---
 
 func TestBookingService_Create_PastSlot(t *testing.T) {
 	pastTime := time.Now().UTC().Add(-1 * time.Hour)

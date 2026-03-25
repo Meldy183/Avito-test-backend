@@ -85,7 +85,7 @@ func (h *ScheduleHandler) Create(w http.ResponseWriter, r *http.Request) {
 
 	days32 := make([]int32, len(req.DaysOfWeek))
 	for i, d := range req.DaysOfWeek {
-		days32[i] = int32(d) //nolint:gosec // G115: daysOfWeek values validated to be 1-7, safe conversion
+		days32[i] = int32(d)
 	}
 
 	sch, err := h.svc.Create(r.Context(), roomID, days32, req.StartTime, req.EndTime)

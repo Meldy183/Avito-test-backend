@@ -66,7 +66,7 @@ const (
 )
 
 func isoWeekday(t time.Time) int32 {
-	wd := int32(t.Weekday()) //nolint:gosec // G115: weekday is always 0-6, safe to convert to int32
+	wd := int32(t.Weekday())
 	if wd == 0 {
 		return isoSunday
 	}

@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"github.com/golang-migrate/migrate/v4"
-	_ "github.com/golang-migrate/migrate/v4/database/postgres" // Register postgres driver for golang-migrate.
+	_ "github.com/golang-migrate/migrate/v4/database/postgres" // Регистрируем postgres-драйвер для golang-migrate.
 	"github.com/golang-migrate/migrate/v4/source/iofs"
 )
 

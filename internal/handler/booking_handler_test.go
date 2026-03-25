@@ -57,8 +57,6 @@ func buildRouterWithBooking(t *testing.T, svc BookingSvc) http.Handler {
 	)
 }
 
-// --- Create booking ---
-
 func TestBookingCreate_Success(t *testing.T) {
 	booking := newFutureBooking()
 	router := buildRouterWithBooking(t, &mockBookingSvc{booking: booking})
@@ -135,8 +133,6 @@ func TestBookingCreate_SlotAlreadyBooked(t *testing.T) {
 	}
 }
 
-// --- List bookings (admin) ---
-
 func TestBookingList_AdminSuccess(t *testing.T) {
 	router := buildRouterWithBooking(t, &mockBookingSvc{bookings: []model.Booking{*newFutureBooking()}, total: 1})
 
@@ -165,8 +161,6 @@ func TestBookingList_UserForbidden(t *testing.T) {
 	}
 }
 
-// --- My bookings ---
-
 func TestBookingMy_UserSuccess(t *testing.T) {
 	router := buildRouterWithBooking(t, &mockBookingSvc{bookings: []model.Booking{}})
 
@@ -194,8 +188,6 @@ func TestBookingMy_AdminForbidden(t *testing.T) {
 		t.Errorf("expected 403, got %d", w.Code)
 	}
 }
-
-// --- Cancel booking ---
 
 func TestBookingCancel_Success(t *testing.T) {
 	booking := newFutureBooking()
